@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upper / Lower Pro — Prowadzenie Treningu</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --card-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-2: #38bdf8;
+      --warn: #f59e0b;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding: 12px 12px 108px 12px;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .title { font-size: 1.1rem; font-weight: 800; }
+    .mode-btn {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .tab-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 4px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #052e16;
+      border-color: var(--accent);
+    }
+    .coach-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .step-badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent-2);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .ex-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 4px; }
+    .ex-sub { color: var(--muted); font-size: 0.85rem; margin-bottom: 10px; }
+    .last-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      margin-bottom: 12px;
+    }
+    .inputs-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .primary-btn {
+      width: 100%;
+      background: var(--accent);
+      color: #052e16;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .nav-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .sec-btn {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .list-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .timer-bar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: #020617;
+      border-top: 1px solid var(--border);
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .timer-val { font-size: 1.15rem; font-weight: 900; color: var(--warn); }
+    .t-btn {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="title">UPPER / LOWER PRO</div>
+    <button class="mode-btn" id="viewToggle" onclick="toggleView()">Widok: Lista</button>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+  <div id="content"></div>
+
+  <div class="timer-bar">
+    <div>
+      <div style="font-size:0.7rem;color:var(--muted);">Przerwa</div>
+      <div class="timer-val" id="timerDisplay">00:00</div>
+    </div>
+    <div style="display:flex;gap:6px;">
+      <button class="t-btn" onclick="startTimer(60)">60s</button>
+      <button class="t-btn" onclick="startTimer(90)">90s</button>
+      <button class="t-btn" onclick="startTimer(150)">150s</button>
+      <button class="t-btn" onclick="stopTimer()">Stop</button>
+    </div>
+  </div>
+
+  <script>
+    const WORKOUTS = {
+      "Góra A": [
+        { id: "ga_1a", ss: "SS1", name: "1A. Podciąganie na drążku (nachwyt)", target: "4x5–6 | RIR 1–2", sets: 4, rest: 90 },
+        { id: "ga_1b", ss: "SS1", name: "1B. Wyciskanie na ławce poziomej", target: "3x6–8 | orient. 22.5–25 kg/rękę", sets: 3, rest: 90 },
+        { id: "ga_2a", ss: "SS2", name: "2A. Wiosłowanie hantlem jednorącz", target: "3x8–10/stronę | orient. 22.5–27.5 kg", sets: 3, rest: 90 },
+        { id: "ga_2b", ss: "SS2", name: "2B. Wznosy hantli bokiem", target: "3x12–15 | kontrola i pauza", sets: 3, rest: 60 },
+        { id: "ga_3a", ss: "SS3", name: "3A. Wyciskanie francuskie (sztanga łamana)", target: "3x8–10 | RIR 1–2", sets: 3, rest: 60 },
+        { id: "ga_3b", ss: "SS3", name: "3B. Uginanie ze sztangą łamaną stojąc", target: "3x8–10 | bez bujania tułowiem", sets: 3, rest: 60 },
+        { id: "ga_3c", ss: "SS3", name: "3C. Odwrotne rozpiętki / Face Pulls", target: "3x12–15 | start 2.5–4 kg", sets: 3, rest: 60 }
+      ],
+      "Dół A": [
+        { id: "da_1a", ss: "SS1", name: "1A. Przysiad lub wykroki", target: "4x6–8 | RIR 1–2", sets: 4, rest: 150 },
+        { id: "da_1b", ss: "SS1", name: "1B. Rumuński martwy ciąg (RDL)", target: "3x8–10 | czucie dwugłowych", sets: 3, rest: 120 },
+        { id: "da_2a", ss: "SS2", name: "2A. Wspięcia na palce", target: "4x10–15 | pauza na dole", sets: 4, rest: 60 },
+        { id: "da_2b", ss: "SS2", name: "2B. Unoszenie nóg / Brzuch", target: "3x10–15 | RIR 1–2", sets: 3, rest: 60 }
+      ],
+      "Góra B": [
+        { id: "gb_1a", ss: "SS1", name: "1A. Wyciskanie żołnierskie (OHP)", target: "3–4x6–8 | przerwa ~2.5 min", sets: 3, rest: 120 },
+        { id: "gb_1b", ss: "SS1", name: "1B. Podciąganie podchwytem", target: "3–4x6–7 | 65–70% max", sets: 3, rest: 90 },
+        { id: "gb_2a", ss: "SS2", name: "2A. Wyciskanie hantli na skosie dodatnim", target: "3x8–10 | RIR 1–2", sets: 3, rest: 90 },
+        { id: "gb_2b", ss: "SS2", name: "2B. Wiosłowanie w opadzie / hantlem", target: "3x8–10 | RIR 1–2", sets: 3, rest: 90 },
+        { id: "gb_3a", ss: "SS3", name: "3A. Wznosy hantli bokiem lub tył barku", target: "3x12–15 | RIR 1–2", sets: 3, rest: 60 },
+        { id: "gb_3b", ss: "SS3", name: "3B. Dodatkowe ćwiczenie (np. dipsy / barki)", target: "3 serie | RIR 1–2", sets: 3, rest: 60 },
+        { id: "gb_4a", ss: "SS4", name: "4A. Prostowanie ramienia z hantlem zza głowy", target: "3x10–12 | RIR 1–2", sets: 3, rest: 60 },
+        { id: "gb_4b", ss: "SS4", name: "4B. Uginanie z supinacją na skosie", target: "3x10–12 | tempo 1301", sets: 3, rest: 60 }
+      ],
+      "Dół B": [
+        { id: "db_1a", ss: "SS1", name: "1A. Martwy ciąg / RDL", target: "3x5–6 | technika i zapas", sets: 3, rest: 150 },
+        { id: "db_1b", ss: "SS1", name: "1B. Wypychanie nogami / Przysiad bułgarski", target: "3x8–12 | RIR 1–2", sets: 3, rest: 90 },
+        { id: "db_2a", ss: "SS2", name: "2A. Wspięcia na palce", target: "3–4x12–15 | RIR 1–2", sets: 3, rest: 60 },
+        { id: "db_2b", ss: "SS2", name: "2B. Plank / Rollout na kółku", target: "3 serie | stabilizacja", sets: 3, rest: 60 }
+      ]
+    };
+
+    const KEY = "ul_guided_v1";
+    let db = JSON.parse(localStorage.getItem(KEY) || '{"logs":{},"cursor":{}}');
+    let day = "Góra A";
+    let listMode = false;
+    let timerId = null;
+    let leftSec = 0;
+
+    function saveDb() {
+      localStorage.setItem(KEY, JSON.stringify(db));
+    }
+
+    function getStepsForDay(d) {
+      const list = WORKOUTS[d];
+      const maxSets = Math.max(...list.map(e => e.sets));
+      const steps = [];
+      for (let s = 0; s < maxSets; s++) {
+        for (const ex of list) {
+          if (s < ex.sets) {
+            steps.push({ exId: ex.id, ss: ex.ss, name: ex.name, target: ex.target, rest: ex.rest, setIdx: s, totalSets: ex.sets });
+          }
+        }
+      }
+      return steps;
+    }
+
+    function renderTabs() {
+      const el = document.getElementById("tabs");
+      el.innerHTML = "";
+      Object.keys(WORKOUTS).forEach(d => {
+        const b = document.createElement("button");
+        b.className = "tab-btn" + (d === day ? " active" : "");
+        b.textContent = d;
+        b.onclick = () => { day = d; render(); };
+        el.appendChild(b);
+      });
+    }
+
+    function render() {
+      renderTabs();
+      document.getElementById("viewToggle").textContent = listMode ? "Widok: Prowadzenie" : "Widok: Lista";
+      if (listMode) renderList();
+      else renderGuided();
+    }
+
+    function renderGuided() {
+      const steps = getStepsForDay(day);
+      let idx = db.cursor[day] || 0;
+      if (idx >= steps.length) idx = 0;
+      const st = steps[idx];
+      const exLogs = db.logs[st.exId] || [];
+      const prev = exLogs[st.setIdx] || exLogs[exLogs.length - 1];
+      const defaultKg = prev ? prev.kg : "";
+      const defaultReps = prev ? prev.reps : "";
+
+      const lastText = exLogs.length
+        ? exLogs.map((x, i) => `S${i + 1}: ${x.kg || 0}kg×${x.reps || 0} (RIR ${x.rir})`).join(" | ")
+        : "Brak zapisanych serii dla tego ćwiczenia";
+
+      document.getElementById("content").innerHTML = `
+        <div class="coach-card">
+          <div class="step-badge">${st.ss} • Krok ${idx + 1}/${steps.length} • Seria ${st.setIdx + 1}/${st.totalSets}</div>
+          <div class="ex-title">${st.name}</div>
+          <div class="ex-sub">${st.target}</div>
+          <div class="last-box">Historia: ${lastText}</div>
+          <div class="inputs-row">
+            <div class="field"><label>Ciężar (kg)</label><input id="inpKg" type="number" step="0.5" value="${defaultKg}" placeholder="0" /></div>
+            <div class="field"><label>Powtórzenia</label><input id="inpReps" type="number" value="${defaultReps}" placeholder="0" /></div>
+            <div class="field">
+              <label>Zapas (RIR)</label>
+              <select id="inpRir">
+                <option value="1">RIR 1</option>
+                <option value="2" selected>RIR 2</option>
+                <option value="0">RIR 0</option>
+                <option value="3">RIR 3+</option>
+              </select>
+            </div>
+          </div>
+          <button class="primary-btn" onclick="completeStep(${idx}, ${st.rest})">UKOŃCZ SERIĘ → DALEJ</button>
+          <div class="nav-row">
+            <button class="sec-btn" onclick="jumpStep(${Math.max(0, idx - 1)})">← Poprzedni</button>
+            <button class="sec-btn" onclick="jumpStep(${Math.min(steps.length - 1, idx + 1)})">Pomiń / Dalej →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderList() {
+      const steps = getStepsForDay(day);
+      const cur = db.cursor[day] || 0;
+      const html = steps.map((s, i) => `
+        <div class="list-item">
+          <div>
+            <div style="font-weight:700;font-size:0.88rem;">${i === cur ? "▶ " : ""}${s.name} (Seria ${s.setIdx + 1}/${s.totalSets})</div>
+            <div style="font-size:0.75rem;color:#94a3b8;">${s.ss} • ${s.target}</div>
+          </div>
+          <button class="t-btn" onclick="jumpStep(${i}); listMode=false; render();">Wybierz</button>
+        </div>
+      `).join("");
+      document.getElementById("content").innerHTML = html;
+    }
+
+    window.completeStep = function(idx, restSec) {
+      const steps = getStepsForDay(day);
+      const st = steps[idx];
+      const kg = document.getElementById("inpKg").value;
+      const reps = document.getElementById("inpReps").value;
+      const rir = document.getElementById("inpRir").value;
+
+      db.logs[st.exId] = db.logs[st.exId] || [];
+      db.logs[st.exId][st.setIdx] = { kg, reps, rir, date: new Date().toLocaleDateString("pl-PL") };
+      db.cursor[day] = (idx + 1) % steps.length;
+      saveDb();
+      startTimer(restSec);
+      render();
+    };
+
+    window.jumpStep = function(i) {
+      db.cursor[day] = i;
+      saveDb();
+      render();
+    };
+
+    window.toggleView = function() {
+      listMode = !listMode;
+      render();
+    };
+
+    function fmt(s) {
+      return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+    }
+
+    window.startTimer = function(sec) {
+      clearInterval(timerId);
+      leftSec = sec;
+      document.getElementById("timerDisplay").textContent = fmt(leftSec);
+      timerId = setInterval(() => {
+        leftSec--;
+        document.getElementById("timerDisplay").textContent = fmt(Math.max(0, leftSec));
+        if (leftSec <= 0) {
+          clearInterval(timerId);
+          if (navigator.vibrate) navigator.vibrate([250, 120, 250]);
+        }
+      }, 1000);
+    };
+
+    window.stopTimer = function() {
+      clearInterval(timerId);
+      leftSec = 0;
+      document.getElementById("timerDisplay").textContent = "00:00";
+    };
+
+    render();
+  </script>
+</body>
+</html>
