@@ -6,27 +6,213 @@
   <title>Upper / Lower Pro — Prowadzenie Treningu</title>
   <style>
     :root{--bg:#0b1120;--card:#111827;--card2:#1e293b;--text:#f8fafc;--muted:#94a3b8;--accent:#22c55e;--blue:#38bdf8;--warn:#f59e0b;--border:#334155}
-    *{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}body{margin:0;background:var(--bg);color:var(--text);padding:12px 12px 108px}.top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.title{font-size:1.1rem;font-weight:800}.mode-btn,.tab-btn,.sec-btn,.t-btn,.primary-btn{cursor:pointer}.mode-btn{background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:7px 10px;font-weight:700}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}.tab-btn{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:9px 4px;font-weight:700;font-size:.82rem}.tab-btn.active{background:var(--accent);color:#052e16;border-color:var(--accent)}.coach-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px}.step-badge{display:inline-block;background:#38bdf828;color:var(--blue);border:1px solid #38bdf866;border-radius:999px;padding:3px 9px;font-size:.75rem;font-weight:800;margin-bottom:8px}.ex-title{font-size:1.2rem;font-weight:800;margin-bottom:4px}.ex-sub{color:var(--muted);font-size:.85rem;margin-bottom:10px}.last-box{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-size:.8rem;color:#cbd5e1;margin-bottom:12px}.inputs-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}.field label{display:block;font-size:.72rem;color:var(--muted);margin-bottom:4px}.field input,.field select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:1rem;font-weight:700}.primary-btn{width:100%;background:var(--accent);color:#052e16;border:none;border-radius:12px;padding:14px;font-size:1rem;font-weight:900}.nav-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.sec-btn{background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px;font-weight:700}.list-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}.timer-bar{position:fixed;left:0;right:0;bottom:0;background:#020617;border-top:1px solid var(--border);padding:10px 12px;display:flex;justify-content:space-between;align-items:center}.timer-val{font-size:1.15rem;font-weight:900;color:var(--warn)}.t-btn{background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:7px 9px;font-weight:700}
+    *{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+    body{margin:0;background:var(--bg);color:var(--text);padding:12px 12px 108px}
+    button,input,select{font:inherit}
+    button{cursor:pointer}
+    .top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+    .title{font-size:1.1rem;font-weight:800}
+    .mode-btn,.tab-btn,.sec-btn,.t-btn{background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:9px 10px;font-weight:700}
+    .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+    .tab-btn{padding:9px 4px;font-size:.82rem}
+    .tab-btn.active{background:var(--accent);color:#052e16;border-color:var(--accent)}
+    .coach-card,.exercise-item{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px}
+    .step-badge{display:inline-block;background:rgba(56,189,248,.16);color:var(--blue);border:1px solid rgba(56,189,248,.4);border-radius:999px;padding:3px 9px;font-size:.75rem;font-weight:800;margin-bottom:8px}
+    .ex-title{font-size:1.2rem;font-weight:800;margin-bottom:4px}
+    .ex-sub{color:var(--muted);font-size:.85rem;margin-bottom:10px}
+    .last-box{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-size:.8rem;color:#cbd5e1;margin-bottom:12px}
+    .inputs-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+    .field label{display:block;font-size:.72rem;color:var(--muted);margin-bottom:4px}
+    .field input,.field select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:1rem;font-weight:700}
+    .primary-btn{width:100%;background:var(--accent);color:#052e16;border:none;border-radius:12px;padding:14px;font-size:1rem;font-weight:900}
+    .nav-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+    .sec-btn{font-size:.82rem}
+    .list-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .timer-bar{position:fixed;left:0;right:0;bottom:0;background:#020617;border-top:1px solid var(--border);padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .timer-val{font-size:1.15rem;font-weight:900;color:var(--warn)}
+    .t-btn{padding:7px 9px;font-size:.78rem}
+    @media(max-width:420px){.inputs-row{grid-template-columns:1fr 1fr}.field:last-child{grid-column:1/-1}.tabs{grid-template-columns:repeat(2,1fr)}}
   </style>
 </head>
 <body>
-  <div class="top-bar"><div class="title">UPPER / LOWER PRO</div><button class="mode-btn" id="viewToggle" onclick="toggleView()">Widok: Lista</button></div>
-  <div class="tabs" id="tabs"></div><div id="content"></div>
-  <div class="timer-bar"><div><div style="font-size:.7rem;color:var(--muted)">Przerwa</div><div class="timer-val" id="timerDisplay">00:00</div></div><div style="display:flex;gap:6px"><button class="t-btn" onclick="startTimer(60)">60s</button><button class="t-btn" onclick="startTimer(90)">90s</button><button class="t-btn" onclick="startTimer(150)">150s</button><button class="t-btn" onclick="stopTimer()">Stop</button></div></div>
-  <script>
-  const WORKOUTS={
-  "Góra A":[{id:"ga1",name:"1A. Podciąganie na drążku (nachwyt)",target:"4x5–6 | RIR 1–2",sets:4,rest:90,ss:"SS1"},{id:"ga2",name:"1B. Wyciskanie na ławce poziomej",target:"3x6–8",sets:3,rest:90,ss:"SS1"},{id:"ga3",name:"2A. Wiosłowanie hantlem jednorącz",target:"3x8–10/stronę",sets:3,rest:90,ss:"SS2"},{id:"ga4",name:"2B. Wznosy hantli bokiem",target:"3x12–15",sets:3,rest:60,ss:"SS2"},{id:"ga5",name:"3A. Wyciskanie francuskie",target:"3x8–10 | RIR 1–2",sets:3,rest:60,ss:"SS3"},{id:"ga6",name:"3B. Uginanie ze sztangą łamaną",target:"3x8–10",sets:3,rest:60,ss:"SS3"},{id:"ga7",name:"3C. Odwrotne rozpiętki / Face Pulls",target:"3x12–15",sets:3,rest:60,ss:"SS3"}],
-  "Dół A":[{id:"da1",name:"1A. Przysiad lub wykroki",target:"4x6–8 | RIR 1–2",sets:4,rest:150,ss:"SS1"},{id:"da2",name:"1B. Rumuński martwy ciąg",target:"3x8–10",sets:3,rest:120,ss:"SS1"},{id:"da3",name:"2A. Wspięcia na palce",target:"4x10–15",sets:4,rest:60,ss:"SS2"},{id:"da4",name:"2B. Unoszenie nóg / Brzuch",target:"3x10–15",sets:3,rest:60,ss:"SS2"}],
-  "Góra B":[{id:"gb1",name:"1A. Wyciskanie żołnierskie (OHP)",target:"3–4x6–8",sets:3,rest:120,ss:"SS1"},{id:"gb2",name:"1B. Podciąganie podchwytem",target:"3–4x6–7",sets:3,rest:90,ss:"SS1"},{id:"gb3",name:"2A. Wyciskanie hantli na skosie",target:"3x8–10",sets:3,rest:90,ss:"SS2"},{id:"gb4",name:"2B. Wiosłowanie w opadzie",target:"3x8–10",sets:3,rest:90,ss:"SS2"},{id:"gb5",name:"3A. Wznosy hantli bokiem",target:"3x12–15",sets:3,rest:60,ss:"SS3"},{id:"gb6",name:"3B. Dodatkowe ćwiczenie ramion",target:"3 serie",sets:3,rest:60,ss:"SS3"},{id:"gb7",name:"4A. Prostowanie ramienia zza głowy",target:"3x10–12",sets:3,rest:60,ss:"SS4"},{id:"gb8",name:"4B. Uginanie z supinacją",target:"3x10–12",sets:3,rest:60,ss:"SS4"}],
-  "Dół B":[{id:"db1",name:"1A. Martwy ciąg / RDL",target:"3x5–6",sets:3,rest:150,ss:"SS1"},{id:"db2",name:"1B. Wypychanie nogami",target:"3x8–12",sets:3,rest:90,ss:"SS1"},{id:"db3",name:"2A. Wspięcia na palce",target:"3–4x12–15",sets:3,rest:60,ss:"SS2"},{id:"db4",name:"2B. Plank / Rollout",target:"3 serie",sets:3,rest:60,ss:"SS2"}]};
-  const KEY="ul_guided_v1";let db=JSON.parse(localStorage.getItem(KEY)||'{"logs":{},"cursor":{}}');let day="Góra A",listMode=false,timerId=null,leftSec=0;
-  function save(){localStorage.setItem(KEY,JSON.stringify(db)}function steps(d){let a=WORKOUTS[d],m=Math.max(...a.map(e=>e.sets)),r=[];for(let s=0;s<m;s++)for(let e of a)if(s<e.sets)r.push({...e,setIdx:s,totalSets:e.sets});return r}
-  function tabs(){let el=document.querySelector("#tabs");el.innerHTML="";Object.keys(WORKOUTS).forEach(d=>{let b=document.createElement("button");b.className="tab-btn"+(d===day?" active":"");b.textContent=d;b.onclick=()=>{day=d;render()};el.appendChild(b)})}
-  function render(){tabs();document.getElementById("viewToggle").textContent=listMode?"Widok: Prowadzenie":"Widok: Lista";listMode?renderList():renderGuided()}
-  function renderGuided(){let a=steps(day),idx=db.cursor[day]||0;if(idx>=a.length)idx=0;let st=a[idx],logs=db.logs[st.id]||[],prev=logs[st.setIdx]||logs.at(-1);let last=logs.length?logs.map((x,i)=>`S${i+1}: ${x.kg||0}kg×${x.reps||0} (RIR ${x.rir})`).join(" | "):"Brak zapisanych serii";document.getElementById("content").innerHTML=`<div class="coach-card"><div class="step-badge">${st.ss} • Krok ${idx+1}/${a.length} • Seria ${st.setIdx+1}/${st.totalSets}</div><div class="ex-title">${st.name}</div><div class="ex-sub">${st.target}</div><div class="last-box">Historia: ${last}</div><div class="inputs-row"><div class="field"><label>Ciężar (kg)</label><input id="kg" type="number" step="0.5" value="${prev?.kg||""}"></div><div class="field"><label>Powtórzenia</label><input id="reps" type="number" value="${prev?.reps||""}"></div><div class="field"><label>Zapas (RIR)</label><select id="rir"><option value="1">RIR 1</option><option value="2" selected>RIR 2</option><option value="0">RIR 0</option><option value="3">RIR 3+</option></select></div></div><button class="primary-btn" onclick="complete(${idx},${st.rest})">UKOŃCZ SERIĘ → DALEJ</button><div class="nav-row"><button class="sec-btn" onclick="jump(${Math.max(0,idx-1)})">← Poprzedni</button><button class="sec-btn" onclick="jump(${Math.min(a.length-1,idx+1)})">Pomiń / Dalej →</button></div></div>`}
-  function renderList(){let a=steps(day),cur=db.cursor[day]||0;document.getElementById("content").innerHTML=a.map((s,i)=>`<div class="list-item"><div><div style="font-weight:700">${i===cur?"▶ ":""}${s.name} (Seria ${s.setIdx+1}/${s.totalSets})</div><div style="font-size:.75rem;color:var(--muted)">${s.ss} • ${s.target}</div></div><button class="t-btn" onclick="jump(${i});listMode=false;render()">Wybierz</button></div>`).join("")}
-  window.complete=function(idx,rest){let st=steps(day)[idx];db.logs[st.id]=db.logs[st.id]||[];db.logs[st.id][st.setIdx]={kg:document.querySelector("#kg").value,reps:document.querySelector("#reps").value,rir:document.querySelector("#rir").value,date:new Date().toLocaleDateString("pl-PL")};db.cursor[day]=(idx+1)%steps(day).length;save();startTimer(rest);render()};window.jump=function(i){db.cursor[day]=i;save();render()};window.toggleView=function(){listMode=!listMode;render()};
-  function fmt(s){return `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`}window.startTimer=function(sec){clearInterval(timerId);leftSec=sec;document.querySelector("#timerDisplay").textContent=fmt(leftSec);timerId=setInterval(()=>{leftSec--;document.querySelector("#timerDisplay").textContent=fmt(Math.max(0,leftSec));if(leftSec<=0){clearInterval(timerId);navigator.vibrate?.([250,120,250])}},1000)};window.stopTimer=function(){clearInterval(timerId);leftSec=0;document.querySelector("#timerDisplay").textContent="00:00"};render();
-  </script>
+  <div class="top-bar"><div class="title">UPPER / LOWER PRO</div><button class="mode-btn" id="viewToggle" type="button">Widok: Lista</button></div>
+  <div class="tabs" id="tabs"></div>
+  <div id="content"></div>
+  <div class="timer-bar">
+    <div><div style="font-size:.7rem;color:var(--muted)">Przerwa</div><div class="timer-val" id="timerDisplay">00:00</div></div>
+    <div style="display:flex;gap:6px">
+      <button class="t-btn" type="button" data-seconds="60">60s</button>
+      <button class="t-btn" type="button" data-seconds="90">90s</button>
+      <button class="t-btn" type="button" data-seconds="150">150s</button>
+      <button class="t-btn" type="button" id="stopTimer">Stop</button>
+    </div>
+  </div>
+
+<script>
+(() => {
+  const WORKOUTS = {
+    "Góra A": [
+      {id:"ga1",name:"1A. Podciąganie na drążku (nachwyt)",target:"4x5–6 | RIR 1–2",sets:4,rest:90,ss:"SS1"},
+      {id:"ga2",name:"1B. Wyciskanie na ławce poziomej",target:"3x6–8",sets:3,rest:90,ss:"SS1"},
+      {id:"ga3",name:"2A. Wiosłowanie hantlem jednorącz",target:"3x8–10/stronę",sets:3,rest:90,ss:"SS2"},
+      {id:"ga4",name:"2B. Wznosy hantli bokiem",target:"3x12–15",sets:3,rest:60,ss:"SS2"},
+      {id:"ga5",name:"3A. Wyciskanie francuskie",target:"3x8–10 | RIR 1–2",sets:3,rest:60,ss:"SS3"},
+      {id:"ga6",name:"3B. Uginanie ze sztangą łamaną",target:"3x8–10",sets:3,rest:60,ss:"SS3"},
+      {id:"ga7",name:"3C. Face pulls",target:"3x12–15",sets:3,rest:60,ss:"SS3"}
+    ],
+    "Dół A": [
+      {id:"da1",name:"1A. Przysiad lub wykroki",target:"4x6–8 | RIR 1–2",sets:4,rest:150,ss:"SS1"},
+      {id:"da2",name:"1B. Rumuński martwy ciąg",target:"3x8–10",sets:3,rest:120,ss:"SS1"},
+      {id:"da3",name:"2A. Wspięcia na palce",target:"4x10–15",sets:4,rest:60,ss:"SS2"},
+      {id:"da4",name:"2B. Unoszenie nóg / brzuch",target:"3x10–15",sets:3,rest:60,ss:"SS2"}
+    ],
+    "Góra B": [
+      {id:"gb1",name:"1A. Wyciskanie żołnierskie",target:"3–4x6–8",sets:3,rest:120,ss:"SS1"},
+      {id:"gb2",name:"1B. Podciąganie podchwytem",target:"3–4x6–7",sets:3,rest:90,ss:"SS1"},
+      {id:"gb3",name:"2A. Wyciskanie hantli na skosie",target:"3x8–10",sets:3,rest:90,ss:"SS2"},
+      {id:"gb4",name:"2B. Wiosłowanie w opadzie",target:"3x8–10",sets:3,rest:90,ss:"SS2"},
+      {id:"gb5",name:"3A. Wznosy hantli bokiem",target:"3x12–15",sets:3,rest:60,ss:"SS3"},
+      {id:"gb6",name:"3B. Dodatkowe ćwiczenie",target:"3 serie",sets:3,rest:60,ss:"SS3"},
+      {id:"gb7",name:"4A. Prostowanie ramienia zza głowy",target:"3x10–12",sets:3,rest:60,ss:"SS4"},
+      {id:"gb8",name:"4B. Uginanie z supinacją",target:"3x10–12",sets:3,rest:60,ss:"SS4"}
+    ],
+    "Dół B": [
+      {id:"db1",name:"1A. Martwy ciąg / RDL",target:"3x5–6",sets:3,rest:150,ss:"SS1"},
+      {id:"db2",name:"1B. Wypychanie nogami",target:"3x8–12",sets:3,rest:90,ss:"SS1"},
+      {id:"db3",name:"2A. Wspięcia na palce",target:"3–4x12–15",sets:3,rest:60,ss:"SS2"},
+      {id:"db4",name:"2B. Plank / rollout",target:"3 serie",sets:3,rest:60,ss:"SS2"}
+    ]
+  };
+
+  const KEY = "ul_guided_v1";
+  let db;
+  try { db = JSON.parse(localStorage.getItem(KEY)) || {logs:{},cursor:{}}; }
+  catch (_) { db = {logs:{},cursor:{}}; }
+  db.logs ||= {}; db.cursor ||= {};
+
+  let day = "Góra A";
+  let listMode = false;
+  let timerId = null;
+  let leftSec = 0;
+
+  function save(){ localStorage.setItem(KEY, JSON.stringify(db)); }
+  function steps(d){
+    const exercises = WORKOUTS[d];
+    const maxSets = Math.max(...exercises.map(e => e.sets));
+    const result = [];
+    for(let setIndex=0; setIndex<maxSets; setIndex++){
+      for(const exercise of exercises){
+        if(setIndex < exercise.sets) result.push({...exercise,setIndex,totalSets:exercise.sets});
+      }
+    }
+    return result;
+  }
+  function escapeHtml(value){
+    return String(value ?? "").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+  }
+  function fmt(sec){ return `${String(Math.floor(sec/60)).padStart(2,"0")}:${String(sec%60).padStart(2,"0")}`; }
+
+  function renderTabs(){
+    const tabs = document.getElementById("tabs");
+    tabs.innerHTML = "";
+    Object.keys(WORKOUTS).forEach(name => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "tab-btn" + (name === day ? " active" : "");
+      button.textContent = name;
+      button.addEventListener("click", () => { day = name; render(); });
+      tabs.appendChild(button);
+    });
+  }
+
+  function render(){
+    renderTabs();
+    document.getElementById("viewToggle").textContent = listMode ? "Widok: Prowadzenie" : "Widok: Lista";
+    listMode ? renderList() : renderGuided();
+  }
+
+  function renderGuided(){
+    const allSteps = steps(day);
+    let index = Number(db.cursor[day] ?? 0);
+    if(index >= allSteps.length) index = 0;
+    const step = allSteps[index];
+    const logs = db.logs[step.id] || [];
+    const previous = logs[step.setIndex] || logs.at(-1);
+    const history = logs.length ? logs.map((log,i) => `S${i+1}: ${escapeHtml(log.kg || 0)} kg × ${escapeHtml(log.reps || 0)} (RIR ${escapeHtml(log.rir ?? "-")})`).join(" | ") : "Brak zapisanych serii";
+
+    document.getElementById("content").innerHTML = `
+      <div class="coach-card">
+        <div class="step-badge">${escapeHtml(step.ss)} • Krok ${index+1}/${allSteps.length} • Seria ${step.setIndex+1}/${step.totalSets}</div>
+        <div class="ex-title">${escapeHtml(step.name)}</div>
+        <div class="ex-sub">${escapeHtml(step.target)}</div>
+        <div class="last-box">Historia: ${history}</div>
+        <div class="inputs-row">
+          <div class="field"><label for="kg">Ciężar (kg)</label><input id="kg" type="number" inputmode="decimal" min="0" step="0.5" value="${escapeHtml(previous?.kg || "")}" placeholder="0"></div>
+          <div class="field"><label for="reps">Powtórzenia</label><input id="reps" type="number" inputmode="numeric" min="0" step="1" value="${escapeHtml(previous?.reps || "")}" placeholder="0"></div>
+          <div class="field"><label for="rir">Zapas (RIR)</label><select id="rir"><option value="1">RIR 1</option><option value="2" selected>RIR 2</option><option value="0">RIR 0</option><option value="3">RIR 3+</option></select></div>
+        </div>
+        <button class="primary-btn" type="button" id="completeStep">UKOŃCZ SERIĘ → DALEJ</button>
+        <div class="nav-row">
+          <button class="sec-btn" type="button" id="previousStep">← Poprzedni</button>
+          <button class="sec-btn" type="button" id="nextStep">Pomiń / Dalej →</button>
+        </div>
+      </div>`;
+
+    document.getElementById("completeStep").addEventListener("click", () => completeStep(index));
+    document.getElementById("previousStep").addEventListener("click", () => jumpStep(Math.max(0,index-1)));
+    document.getElementById("nextStep").addEventListener("click", () => jumpStep((index+1)%allSteps.length));
+  }
+
+  function renderList(){
+    const allSteps = steps(day);
+    const current = Number(db.cursor[day] ?? 0);
+    document.getElementById("content").innerHTML = allSteps.map((step,index) => `
+      <div class="list-item">
+        <div><div style="font-weight:700">${index===current?"▶ " : ""}${escapeHtml(step.name)} (Seria ${step.setIndex+1}/${step.totalSets})</div>
+        <div style="font-size:.75rem;color:var(--muted)">${escapeHtml(step.ss)} • ${escapeHtml(step.target)}</div></div>
+        <button class="t-btn choose-step" type="button" data-index="${index}">Wybierz</button>
+      </div>`).join("");
+    document.querySelectorAll(".choose-step").forEach(button => button.addEventListener("click", () => {
+      jumpStep(Number(button.dataset.index));
+      listMode = false;
+      render();
+    }));
+  }
+
+  function completeStep(index){
+    const allSteps = steps(day);
+    const step = allSteps[index];
+    const kg = document.getElementById("kg")?.value.trim() ?? "";
+    const reps = document.getElementById("reps")?.value.trim() ?? "";
+    const rir = document.getElementById("rir")?.value ?? "2";
+
+    db.logs[step.id] ||= [];
+    db.logs[step.id][step.setIndex] = {kg,reps,rir,date:new Date().toLocaleDateString("pl-PL")};
+    db.cursor[day] = (index+1)%allSteps.length;
+    save();
+    startTimer(step.rest);
+    render();
+  }
+
+  function jumpStep(index){ db.cursor[day]=index; save(); render(); }
+  function startTimer(seconds){
+    clearInterval(timerId);
+    leftSec = Number(seconds);
+    document.getElementById("timerDisplay").textContent = fmt(leftSec);
+    timerId = setInterval(() => {
+      leftSec--;
+      document.getElementById("timerDisplay").textContent = fmt(Math.max(0,leftSec));
+      if(leftSec<=0){ clearInterval(timerId); timerId=null; if(navigator.vibrate) navigator.vibrate([250,120,250]); }
+    },1000);
+  }
+  function stopTimer(){ clearInterval(timerId); timerId=null; leftSec=0; document.getElementById("timerDisplay").textContent="00:00"; }
+
+  document.getElementById("viewToggle").addEventListener("click", () => { listMode=!listMode; render(); });
+  document.getElementById("stopTimer").addEventListener("click", stopTimer);
+  document.querySelectorAll("[data-seconds]").forEach(button => button.addEventListener("click", () => startTimer(button.dataset.seconds)));
+
+  render();
+})();
+</script>
 </body>
 </html>
