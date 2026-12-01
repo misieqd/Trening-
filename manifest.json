@@ -1,0 +1,20 @@
+{
+  "name": "Upper Lower Pro",
+  "short_name": "Trening",
+  "description": "Prowadzenie treningów, superserie i historia progresu",
+  "lang": "pl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
